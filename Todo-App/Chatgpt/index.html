@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do Pro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>To-Do List</h1>
+        <p class="sub">Add, edit, complete, filter — saved automatically.</p>
+      </header>
+
+      <section class="card">
+        <form id="taskForm" class="row" autocomplete="off">
+          <input
+            id="taskInput"
+            type="text"
+            placeholder="Add a task..."
+            aria-label="Task input"
+          />
+          <button id="addBtn" type="submit">Add</button>
+        </form>
+
+        <p id="msg" class="msg" aria-live="polite"></p>
+
+        <div class="toolbar">
+          <div class="filters" role="tablist" aria-label="Task filters">
+            <button
+              class="filter-btn is-active"
+              data-filter="all"
+              type="button"
+            >
+              All
+            </button>
+            <button class="filter-btn" data-filter="active" type="button">
+              Active
+            </button>
+            <button class="filter-btn" data-filter="completed" type="button">
+              Completed
+            </button>
+          </div>
+
+          <div class="actions">
+            <span id="counter" class="counter">0 tasks • 0 completed</span>
+            <button id="clearCompleted" class="ghost" type="button" disabled>
+              Clear completed
+            </button>
+          </div>
+        </div>
+
+        <ul id="list" class="list" aria-label="Task list"></ul>
+      </section>
+
+      <footer class="footer">
+        <small
+          >Tip: Click a task to toggle complete. Use Edit to change text.</small
+        >
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
